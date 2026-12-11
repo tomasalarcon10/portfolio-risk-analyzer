@@ -1,0 +1,449 @@
+{
+ "note": "Factor and hedge instruments. Factors: ACWI market; styles as spreads (IWM-SPY size, VTV-VUG value, MTUM/QUAL/USMV minus SPY); sectors as sector ETF minus SPY; regions as country ETF minus ACWI; macro TLT, GLD, USO, UUP. Every instrument is also a candidate hedge. Yahoo has no history for the Colombia ETF (GXG), so Colombian stocks use the Latin America 40 ETF (ILF) as their country factor.",
+ "instruments": [
+  {
+   "symbol": "ACWI",
+   "name": "MSCI All Country World",
+   "kind": "market"
+  },
+  {
+   "symbol": "SPY",
+   "name": "S&P 500",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "QQQ",
+   "name": "Nasdaq-100",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "IWM",
+   "name": "Russell 2000 (small caps)",
+   "kind": "style"
+  },
+  {
+   "symbol": "VTV",
+   "name": "US value",
+   "kind": "style"
+  },
+  {
+   "symbol": "VUG",
+   "name": "US growth",
+   "kind": "style"
+  },
+  {
+   "symbol": "MTUM",
+   "name": "US momentum",
+   "kind": "style"
+  },
+  {
+   "symbol": "QUAL",
+   "name": "US quality",
+   "kind": "style"
+  },
+  {
+   "symbol": "USMV",
+   "name": "US minimum volatility",
+   "kind": "style"
+  },
+  {
+   "symbol": "XLK",
+   "name": "Technology",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLC",
+   "name": "Communication services",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLY",
+   "name": "Consumer discretionary",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLP",
+   "name": "Consumer staples",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLF",
+   "name": "Financials",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLE",
+   "name": "Energy",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLV",
+   "name": "Health care",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLI",
+   "name": "Industrials",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLB",
+   "name": "Materials",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLU",
+   "name": "Utilities",
+   "kind": "sector"
+  },
+  {
+   "symbol": "XLRE",
+   "name": "Real estate",
+   "kind": "sector"
+  },
+  {
+   "symbol": "SMH",
+   "name": "Semiconductors",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "EWZ",
+   "name": "Brazil",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWW",
+   "name": "Mexico",
+   "kind": "region"
+  },
+  {
+   "symbol": "ILF",
+   "name": "Latin America 40",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWG",
+   "name": "Germany",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWQ",
+   "name": "France",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWP",
+   "name": "Spain",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWU",
+   "name": "United Kingdom",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWL",
+   "name": "Switzerland",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWN",
+   "name": "Netherlands",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWI",
+   "name": "Italy",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWD",
+   "name": "Sweden",
+   "kind": "region"
+  },
+  {
+   "symbol": "EDEN",
+   "name": "Denmark",
+   "kind": "region"
+  },
+  {
+   "symbol": "KSA",
+   "name": "Saudi Arabia",
+   "kind": "region"
+  },
+  {
+   "symbol": "UAE",
+   "name": "United Arab Emirates",
+   "kind": "region"
+  },
+  {
+   "symbol": "QAT",
+   "name": "Qatar",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWT",
+   "name": "Taiwan",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWY",
+   "name": "South Korea",
+   "kind": "region"
+  },
+  {
+   "symbol": "MCHI",
+   "name": "China",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWJ",
+   "name": "Japan",
+   "kind": "region"
+  },
+  {
+   "symbol": "INDA",
+   "name": "India",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWS",
+   "name": "Singapore",
+   "kind": "region"
+  },
+  {
+   "symbol": "EWA",
+   "name": "Australia",
+   "kind": "region"
+  },
+  {
+   "symbol": "EFA",
+   "name": "Developed ex-US",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "EEM",
+   "name": "Emerging markets",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "TLT",
+   "name": "US Treasuries 20y+",
+   "kind": "macro"
+  },
+  {
+   "symbol": "IEF",
+   "name": "US Treasuries 7-10y",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "GLD",
+   "name": "Gold",
+   "kind": "macro"
+  },
+  {
+   "symbol": "USO",
+   "name": "Crude oil",
+   "kind": "macro"
+  },
+  {
+   "symbol": "UUP",
+   "name": "US dollar index",
+   "kind": "macro"
+  },
+  {
+   "symbol": "FXE",
+   "name": "Euro",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "FXY",
+   "name": "Japanese yen",
+   "kind": "hedge"
+  },
+  {
+   "symbol": "FXB",
+   "name": "British pound",
+   "kind": "hedge"
+  }
+ ],
+ "market_data": [
+  "^VIX",
+  "^IRX",
+  "^TNX"
+ ],
+ "sector": {
+  "AAPL": "XLK",
+  "NVDA": "XLK",
+  "MSFT": "XLK",
+  "GOOGL": "XLC",
+  "AMZN": "XLY",
+  "META": "XLC",
+  "TSLA": "XLY",
+  "BRK-A": "XLF",
+  "JPM": "XLF",
+  "V": "XLF",
+  "XOM": "XLE",
+  "MA": "XLF",
+  "PFE": "XLV",
+  "DIS": "XLC",
+  "GE": "XLI",
+  "KO": "XLP",
+  "CVX": "XLE",
+  "C": "XLF",
+  "AXP": "XLF",
+  "WFC": "XLF",
+  "GS": "XLF",
+  "MS": "XLF",
+  "BAC": "XLF",
+  "IBM": "XLK",
+  "NFLX": "XLC",
+  "INTC": "XLK",
+  "ORCL": "XLK",
+  "PLTR": "XLK",
+  "MELI": "XLY",
+  "PBR": "XLE",
+  "NU": "XLF",
+  "AMX": "XLC",
+  "EC": "XLE",
+  "CIB": "XLF",
+  "AVAL": "XLF",
+  "SAP": "XLK",
+  "AZN": "XLV",
+  "NVS": "XLV",
+  "SHEL": "XLE",
+  "TTE": "XLE",
+  "BP": "XLE",
+  "HSBC": "XLF",
+  "SAN": "XLF",
+  "BBVA": "XLF",
+  "SIE.DE": "XLI",
+  "ALV.DE": "XLF",
+  "AIR.PA": "XLI",
+  "OR.PA": "XLP",
+  "ITX.MC": "XLY",
+  "SPOT": "XLC",
+  "RACE": "XLY",
+  "2222.SR": "XLE",
+  "IHC.AE": "XLI",
+  "1180.SR": "XLF",
+  "EMIRATESNBD.AE": "XLF",
+  "FAB.AE": "XLF",
+  "QNBK.QA": "XLF",
+  "2010.SR": "XLB",
+  "7010.SR": "XLC",
+  "EAND.AE": "XLC",
+  "2082.SR": "XLU",
+  "EMAAR.AE": "XLRE",
+  "TSM": "XLK",
+  "005930.KS": "XLK",
+  "BABA": "XLY",
+  "PDD": "XLY",
+  "TM": "XLY",
+  "SONY": "XLY",
+  "9984.T": "XLC",
+  "MUFG": "XLF",
+  "1398.HK": "XLF",
+  "0857.HK": "XLE",
+  "RELIANCE.NS": "XLE",
+  "TCS.NS": "XLK",
+  "D05.SI": "XLF",
+  "BHP": "XLB",
+  "CBA.AX": "XLF",
+  "VALE": "XLB",
+  "ASML": "XLK",
+  "MC.PA": "XLY",
+  "NVO": "XLV",
+  "1120.SR": "XLF",
+  "0700.HK": "XLC",
+  "000660.KS": "XLK",
+  "HDB": "XLF"
+ },
+ "region": {
+  "AAPL": "US",
+  "NVDA": "US",
+  "MSFT": "US",
+  "GOOGL": "US",
+  "AMZN": "US",
+  "META": "US",
+  "TSLA": "US",
+  "BRK-A": "US",
+  "JPM": "US",
+  "V": "US",
+  "XOM": "US",
+  "MA": "US",
+  "PFE": "US",
+  "DIS": "US",
+  "GE": "US",
+  "KO": "US",
+  "CVX": "US",
+  "C": "US",
+  "AXP": "US",
+  "WFC": "US",
+  "GS": "US",
+  "MS": "US",
+  "BAC": "US",
+  "IBM": "US",
+  "NFLX": "US",
+  "INTC": "US",
+  "ORCL": "US",
+  "PLTR": "US",
+  "MELI": "ILF",
+  "PBR": "EWZ",
+  "NU": "EWZ",
+  "AMX": "EWW",
+  "EC": "ILF",
+  "CIB": "ILF",
+  "AVAL": "ILF",
+  "SAP": "EWG",
+  "AZN": "EWU",
+  "NVS": "EWL",
+  "SHEL": "EWU",
+  "TTE": "EWQ",
+  "BP": "EWU",
+  "HSBC": "EWU",
+  "SAN": "EWP",
+  "BBVA": "EWP",
+  "SIE.DE": "EWG",
+  "ALV.DE": "EWG",
+  "AIR.PA": "EWQ",
+  "OR.PA": "EWQ",
+  "ITX.MC": "EWP",
+  "SPOT": "EWD",
+  "RACE": "EWI",
+  "2222.SR": "KSA",
+  "IHC.AE": "UAE",
+  "1180.SR": "KSA",
+  "EMIRATESNBD.AE": "UAE",
+  "FAB.AE": "UAE",
+  "QNBK.QA": "QAT",
+  "2010.SR": "KSA",
+  "7010.SR": "KSA",
+  "EAND.AE": "UAE",
+  "2082.SR": "KSA",
+  "EMAAR.AE": "UAE",
+  "TSM": "EWT",
+  "005930.KS": "EWY",
+  "BABA": "MCHI",
+  "PDD": "MCHI",
+  "TM": "EWJ",
+  "SONY": "EWJ",
+  "9984.T": "EWJ",
+  "MUFG": "EWJ",
+  "1398.HK": "MCHI",
+  "0857.HK": "MCHI",
+  "RELIANCE.NS": "INDA",
+  "TCS.NS": "INDA",
+  "D05.SI": "EWS",
+  "BHP": "EWA",
+  "CBA.AX": "EWA",
+  "VALE": "EWZ",
+  "ASML": "EWN",
+  "MC.PA": "EWQ",
+  "NVO": "EDEN",
+  "1120.SR": "KSA",
+  "0700.HK": "MCHI",
+  "000660.KS": "EWY",
+  "HDB": "INDA"
+ }
+}

@@ -1,0 +1,475 @@
+{
+ "note": "My 85-company universe. Each stock is measured against its home-market index; US listings and ADRs against the S&P 500.",
+ "start": "1980-01-01",
+ "companies": [
+  {
+   "ticker": "AAPL",
+   "yahoo": "AAPL",
+   "currency": "USD"
+  },
+  {
+   "ticker": "NVDA",
+   "yahoo": "NVDA",
+   "currency": "USD"
+  },
+  {
+   "ticker": "MSFT",
+   "yahoo": "MSFT",
+   "currency": "USD"
+  },
+  {
+   "ticker": "GOOGL",
+   "yahoo": "GOOGL",
+   "currency": "USD"
+  },
+  {
+   "ticker": "AMZN",
+   "yahoo": "AMZN",
+   "currency": "USD"
+  },
+  {
+   "ticker": "META",
+   "yahoo": "META",
+   "currency": "USD"
+  },
+  {
+   "ticker": "TSLA",
+   "yahoo": "TSLA",
+   "currency": "USD"
+  },
+  {
+   "ticker": "BRK.A",
+   "yahoo": "BRK-A",
+   "currency": "USD"
+  },
+  {
+   "ticker": "JPM",
+   "yahoo": "JPM",
+   "currency": "USD"
+  },
+  {
+   "ticker": "V",
+   "yahoo": "V",
+   "currency": "USD"
+  },
+  {
+   "ticker": "XOM",
+   "yahoo": "XOM",
+   "currency": "USD"
+  },
+  {
+   "ticker": "MA",
+   "yahoo": "MA",
+   "currency": "USD"
+  },
+  {
+   "ticker": "PFE",
+   "yahoo": "PFE",
+   "currency": "USD"
+  },
+  {
+   "ticker": "DIS",
+   "yahoo": "DIS",
+   "currency": "USD"
+  },
+  {
+   "ticker": "GE",
+   "yahoo": "GE",
+   "currency": "USD"
+  },
+  {
+   "ticker": "KO",
+   "yahoo": "KO",
+   "currency": "USD"
+  },
+  {
+   "ticker": "CVX",
+   "yahoo": "CVX",
+   "currency": "USD"
+  },
+  {
+   "ticker": "C",
+   "yahoo": "C",
+   "currency": "USD"
+  },
+  {
+   "ticker": "AXP",
+   "yahoo": "AXP",
+   "currency": "USD"
+  },
+  {
+   "ticker": "WFC",
+   "yahoo": "WFC",
+   "currency": "USD"
+  },
+  {
+   "ticker": "GS",
+   "yahoo": "GS",
+   "currency": "USD"
+  },
+  {
+   "ticker": "MS",
+   "yahoo": "MS",
+   "currency": "USD"
+  },
+  {
+   "ticker": "BAC",
+   "yahoo": "BAC",
+   "currency": "USD"
+  },
+  {
+   "ticker": "IBM",
+   "yahoo": "IBM",
+   "currency": "USD"
+  },
+  {
+   "ticker": "NFLX",
+   "yahoo": "NFLX",
+   "currency": "USD"
+  },
+  {
+   "ticker": "INTC",
+   "yahoo": "INTC",
+   "currency": "USD"
+  },
+  {
+   "ticker": "ORCL",
+   "yahoo": "ORCL",
+   "currency": "USD"
+  },
+  {
+   "ticker": "PLTR",
+   "yahoo": "PLTR",
+   "currency": "USD"
+  },
+  {
+   "ticker": "MELI",
+   "yahoo": "MELI",
+   "currency": "USD"
+  },
+  {
+   "ticker": "PBR",
+   "yahoo": "PBR",
+   "currency": "USD"
+  },
+  {
+   "ticker": "NU",
+   "yahoo": "NU",
+   "currency": "USD"
+  },
+  {
+   "ticker": "AMX",
+   "yahoo": "AMX",
+   "currency": "USD"
+  },
+  {
+   "ticker": "EC",
+   "yahoo": "EC",
+   "currency": "USD"
+  },
+  {
+   "ticker": "CIB",
+   "yahoo": "CIB",
+   "currency": "USD"
+  },
+  {
+   "ticker": "AVAL",
+   "yahoo": "AVAL",
+   "currency": "USD"
+  },
+  {
+   "ticker": "SAP",
+   "yahoo": "SAP",
+   "currency": "USD"
+  },
+  {
+   "ticker": "AZN",
+   "yahoo": "AZN",
+   "currency": "USD"
+  },
+  {
+   "ticker": "NVS",
+   "yahoo": "NVS",
+   "currency": "USD"
+  },
+  {
+   "ticker": "SHEL",
+   "yahoo": "SHEL",
+   "currency": "USD"
+  },
+  {
+   "ticker": "TTE",
+   "yahoo": "TTE",
+   "currency": "USD"
+  },
+  {
+   "ticker": "BP",
+   "yahoo": "BP",
+   "currency": "USD"
+  },
+  {
+   "ticker": "HSBC",
+   "yahoo": "HSBC",
+   "currency": "USD"
+  },
+  {
+   "ticker": "SAN",
+   "yahoo": "SAN",
+   "currency": "USD"
+  },
+  {
+   "ticker": "BBVA",
+   "yahoo": "BBVA",
+   "currency": "USD"
+  },
+  {
+   "ticker": "SIE.DE",
+   "yahoo": "SIE.DE",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "ALV.DE",
+   "yahoo": "ALV.DE",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "AIR.PA",
+   "yahoo": "AIR.PA",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "OR.PA",
+   "yahoo": "OR.PA",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "ITX.MC",
+   "yahoo": "ITX.MC",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "SPOT",
+   "yahoo": "SPOT",
+   "currency": "USD"
+  },
+  {
+   "ticker": "RACE",
+   "yahoo": "RACE",
+   "currency": "USD"
+  },
+  {
+   "ticker": "2222.SR",
+   "yahoo": "2222.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "IHC.AE",
+   "yahoo": "IHC.AE",
+   "currency": "AED"
+  },
+  {
+   "ticker": "1180.SR",
+   "yahoo": "1180.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "EMIRATESNBD.AE",
+   "yahoo": "EMIRATESNBD.AE",
+   "currency": "AED"
+  },
+  {
+   "ticker": "FAB.AE",
+   "yahoo": "FAB.AE",
+   "currency": "AED"
+  },
+  {
+   "ticker": "QNBK.QA",
+   "yahoo": "QNBK.QA",
+   "currency": "QAR"
+  },
+  {
+   "ticker": "2010.SR",
+   "yahoo": "2010.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "7010.SR",
+   "yahoo": "7010.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "EAND.AE",
+   "yahoo": "EAND.AE",
+   "currency": "AED"
+  },
+  {
+   "ticker": "2082.SR",
+   "yahoo": "2082.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "EMAAR.AE",
+   "yahoo": "EMAAR.AE",
+   "currency": "AED"
+  },
+  {
+   "ticker": "TSM",
+   "yahoo": "TSM",
+   "currency": "USD"
+  },
+  {
+   "ticker": "005930.KS",
+   "yahoo": "005930.KS",
+   "currency": "KRW"
+  },
+  {
+   "ticker": "BABA",
+   "yahoo": "BABA",
+   "currency": "USD"
+  },
+  {
+   "ticker": "PDD",
+   "yahoo": "PDD",
+   "currency": "USD"
+  },
+  {
+   "ticker": "TM",
+   "yahoo": "TM",
+   "currency": "USD"
+  },
+  {
+   "ticker": "SONY",
+   "yahoo": "SONY",
+   "currency": "USD"
+  },
+  {
+   "ticker": "9984.T",
+   "yahoo": "9984.T",
+   "currency": "JPY"
+  },
+  {
+   "ticker": "MUFG",
+   "yahoo": "MUFG",
+   "currency": "USD"
+  },
+  {
+   "ticker": "1398.HK",
+   "yahoo": "1398.HK",
+   "currency": "HKD"
+  },
+  {
+   "ticker": "0857.HK",
+   "yahoo": "0857.HK",
+   "currency": "HKD"
+  },
+  {
+   "ticker": "RELIANCE.NS",
+   "yahoo": "RELIANCE.NS",
+   "currency": "INR"
+  },
+  {
+   "ticker": "TCS.NS",
+   "yahoo": "TCS.NS",
+   "currency": "INR"
+  },
+  {
+   "ticker": "D05.SI",
+   "yahoo": "D05.SI",
+   "currency": "SGD"
+  },
+  {
+   "ticker": "BHP",
+   "yahoo": "BHP",
+   "currency": "USD"
+  },
+  {
+   "ticker": "CBA.AX",
+   "yahoo": "CBA.AX",
+   "currency": "AUD"
+  },
+  {
+   "ticker": "VALE",
+   "yahoo": "VALE",
+   "currency": "USD"
+  },
+  {
+   "ticker": "ASML",
+   "yahoo": "ASML",
+   "currency": "USD"
+  },
+  {
+   "ticker": "MC.PA",
+   "yahoo": "MC.PA",
+   "currency": "EUR"
+  },
+  {
+   "ticker": "NVO",
+   "yahoo": "NVO",
+   "currency": "USD"
+  },
+  {
+   "ticker": "1120.SR",
+   "yahoo": "1120.SR",
+   "currency": "SAR"
+  },
+  {
+   "ticker": "0700.HK",
+   "yahoo": "0700.HK",
+   "currency": "HKD"
+  },
+  {
+   "ticker": "000660.KS",
+   "yahoo": "000660.KS",
+   "currency": "KRW"
+  },
+  {
+   "ticker": "HDB",
+   "yahoo": "HDB",
+   "currency": "USD"
+  }
+ ],
+ "market_index": {
+  "": [
+   "^GSPC"
+  ],
+  ".DE": [
+   "^GDAXI"
+  ],
+  ".PA": [
+   "^FCHI"
+  ],
+  ".MC": [
+   "^IBEX"
+  ],
+  ".SR": [
+   "^TASI.SR"
+  ],
+  ".AE": [
+   "^FADGI",
+   "DFMGI.AE"
+  ],
+  ".QA": [
+   "^GNRI",
+   "QSI.QA"
+  ],
+  ".KS": [
+   "^KS11"
+  ],
+  ".T": [
+   "^N225"
+  ],
+  ".HK": [
+   "^HSI"
+  ],
+  ".NS": [
+   "^NSEI"
+  ],
+  ".SI": [
+   "^STI"
+  ],
+  ".AX": [
+   "^AXJO"
+  ]
+ },
+ "fallback_index": "^GSPC"
+}

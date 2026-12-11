@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Risk Analyzer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<style>
+  :root { --ink:#1F2430; --muted:#5B6475; --grid:#E3E7EE; --teal:#00798C; --orange:#D9822B; --red:#B3412E; --bg:#F6F7F9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Carlito, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:16px; padding:14px 24px; background:#fff; border-bottom:1px solid var(--grid); }
+  header h1 { font-size:20px; margin:0; } header .sub { color:var(--muted); font-size:13px; }
+  header .sp { flex:1; }
+  select, input, button { font:inherit; font-size:14px; padding:6px 9px; border:1px solid var(--grid); border-radius:6px; background:#fff; color:var(--ink); }
+  button { background:var(--teal); color:#fff; border-color:var(--teal); cursor:pointer; }
+  button.ghost { background:#fff; color:var(--teal); }
+  main { display:grid; grid-template-columns: 330px minmax(0, 1fr); gap:20px; padding:20px 24px; max-width:1560px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--grid); border-radius:10px; padding:16px 20px; margin-bottom:20px; }
+  h3 { font-size:15px; margin:0 0 8px; }
+  .note { color:var(--muted); font-size:12.5px; margin:4px 0 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:5px 6px; border-bottom:1px solid var(--grid); text-align:right; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  #hold td input { width:96px; text-align:right; padding:4px 6px; }
+  #hold td button { padding:2px 8px; background:#fff; color:var(--muted); border-color:var(--grid); }
+  .kpis { display:grid; grid-template-columns: repeat(6, 1fr); gap:12px; }
+  .kpi { border:1px solid var(--grid); border-radius:8px; padding:9px 12px; }
+  .kpi .l { color:var(--muted); font-size:12px; } .kpi .v { font-size:21px; font-weight:700; } .kpi .s { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:20px; }
+  .rec { padding:8px 0; border-bottom:1px solid var(--grid); font-size:14.5px; line-height:1.45; }
+  .rec:last-child { border-bottom:none; } .rec b { color:var(--teal); }
+  .neg { color:var(--red); } .pos { color:var(--teal); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(3, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div><h1>Portfolio Risk Analyzer</h1><div class="sub" id="sub"></div></div><div class="sp"></div>
+  <label>Covariance <select id="method"><option value="ledoit_wolf">Ledoit-Wolf shrinkage</option><option value="sample">Sample</option><option value="ewma">EWMA (lambda 0.95)</option></select></label></header>
+<main>
+  <section>
+    <div class="card"><h3>Positions (USD)</h3>
+      <table id="hold"></table>
+      <div style="display:flex;gap:8px;margin-top:10px"><select id="add" style="flex:1"></select><button id="addbtn">Add</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost" id="reset">Example portfolio</button><button class="ghost" id="clear">Clear</button></div>
+      <p class="note">Any of the 85 companies of my universe with two years of history. Values in USD; weights are value / total.</p>
+    </div>
+    <div class="card"><h3>What to do about it</h3><div id="recs"></div></div>
+  </section>
+  <section>
+    <div class="card"><div class="kpis" id="kpis"></div><p class="note" id="window"></p></div>
+    <div class="grid2">
+      <div class="card"><h3>Where the risk is: by position</h3><div id="contrib" style="height:420px"></div></div>
+      <div class="card"><h3>Where the risk is: by factor</h3><div id="kind" style="height:190px"></div><div id="factors" style="height:230px"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Hedges that cut volatility most (ETFs, short positions)</h3><table id="hedges"></table>
+        <p class="note">Greedy selection over 53 ETFs with a Ledoit-Wolf covariance of holdings and ETFs; each step re-optimises all hedge sizes. Fitted on the full window: see the README for the out-of-sample test.</p></div>
+      <div class="card"><h3>Trim or rebalance</h3><table id="trims"></table><p class="note" id="ercnote"></p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Stress tests</h3><table id="stress"></table><p class="note">Historical: actual weekly returns, factor-model proxies before a stock listed. Factor: shocked factor plus every other factor at its conditional expectation.</p></div>
+      <div class="card"><h3>Tail hedge with S&amp;P 500 puts</h3><div id="puts"></div></div>
+    </div>
+  </section>
+</main>
+<script>/*ENGINE_JS*/</script>
+<script>
+const APP = /*DATA*/null;
+const E = window.Engine;
+const C = { ink:"#1F2430", muted:"#5B6475", grid:"#E3E7EE", teal:"#00798C", orange:"#D9822B", red:"#B3412E", light:"#7FB8C2" };
+const KIND_C = { Market:C.ink, Style:C.teal, Sector:C.orange, Country:"#7A5CA8", Macro:"#9AA3B2", Specific:C.light };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v, d = 1) => v == null || !isFinite(v) ? "n/a" : (v * 100).toFixed(d) + "%";
+const spct = (v, d = 1) => v == null || !isFinite(v) ? "n/a" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const usd = v => "$" + Math.round(v).toLocaleString("en-US");
+const tk = s => APP.names[s] || s;
+let values = Object.assign({}, APP.portfolio), last = null;
+
+function setValue(s, v) { if (v > 0) values[s] = v; else delete values[s]; renderHoldings(); run(); }
+function renderHoldings() {
+  const total = Object.values(values).reduce((a, b) => a + b, 0);
+  document.getElementById("hold").innerHTML = "<tr><th>Ticker</th><th>Value</th><th>Weight</th><th></th></tr>" +
+    Object.entries(values).map(([s, v]) => `<tr><td>${esc(tk(s))}</td><td><input type="number" min="0" step="500" value="${v}" data-s="${esc(s)}"></td><td>${pct(v / total)}</td><td><button data-x="${esc(s)}">x</button></td></tr>`).join("") +
+    `<tr><td><b>Total</b></td><td><b>${usd(total)}</b></td><td></td><td></td></tr>`;
+  document.querySelectorAll("#hold input").forEach(el => el.onchange = () => setValue(el.dataset.s, parseFloat(el.value) || 0));
+  document.querySelectorAll("#hold button").forEach(el => el.onclick = () => setValue(el.dataset.x, 0));
+  const avail = APP.stocks.filter(s => !(s in values)).sort((a, b) => tk(a).localeCompare(tk(b)));
+  document.getElementById("add").innerHTML = avail.map(s => `<option value="${esc(s)}">${esc(tk(s))}</option>`).join("");
+}
+
+const lay = extra => Object.assign({ margin: { l: 60, r: 10, t: 10, b: 40 }, font: { family: "Calibri, Arial", color: C.ink, size: 12 },
+  paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", legend: { orientation: "h", y: 1.1 } }, extra);
+const CFG = { displayModeBar: false, responsive: true };
+
+function run() {
+  const box = document.getElementById("kpis");
+  if (Object.keys(values).length < 2) { box.innerHTML = "<div>Add at least two positions.</div>"; return; }
+  const r = E.analyze(APP, values, document.getElementById("method").value);
+  last = r;
+  const d = r.decomposition, t = r.tail;
+  box.innerHTML = [
+    ["Volatility", pct(d.vol_annual), "annualised"],
+    ["VaR 97.5%, 1 week", pct(t.var), `normal: ${pct(r.normal_var)}`],
+    ["Expected shortfall", pct(t.es), `average of the worst ${t.n_tail} weeks`],
+    ["Beta to S&P 500", r.beta_spy.toFixed(2), "minimum-variance hedge ratio"],
+    ["Diversification ratio", d.diversification_ratio.toFixed(2), "sum of stand-alone vols / vol"],
+    ["Effective bets", d.effective_n_risk.toFixed(1), `of ${r.holdings.length} positions, by risk share`]
+  ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  document.getElementById("window").textContent = `Weekly USD returns ${r.start} to ${r.end} (${r.weeks} weeks: the common history of the positions). Data as of ${APP.asof}.`;
+
+  const order = r.holdings.map((_, i) => i).sort((a, b) => d.pct[a] - d.pct[b]);
+  const y = order.map(i => tk(r.holdings[i]));
+  Plotly.react("contrib", [
+    { type: "bar", orientation: "h", name: "Weight", y, x: order.map(i => r.weights[i] * 100), marker: { color: C.grid } },
+    { type: "bar", orientation: "h", name: "Share of volatility", y, x: order.map(i => d.pct[i] * 100), marker: { color: C.teal } },
+    { type: "bar", orientation: "h", name: "Share of expected shortfall", y, x: order.map(i => t.es_pct[i] * 100), marker: { color: C.orange } }],
+    lay({ barmode: "group", bargap: 0.25, xaxis: { ticksuffix: "%", gridcolor: C.grid }, margin: { l: 70, r: 10, t: 10, b: 30 } }), CFG);
+  const kinds = Object.keys(r.factor.by_kind);
+  Plotly.react("kind", kinds.map(k => ({ type: "bar", orientation: "h", name: k, y: ["Variance"], x: [r.factor.by_kind[k] * 100], marker: { color: KIND_C[k] || C.muted },
+    hovertemplate: k + ": %{x:.1f}%<extra></extra>" })), lay({ barmode: "relative", xaxis: { ticksuffix: "%", gridcolor: C.grid }, yaxis: { visible: false }, margin: { l: 10, r: 10, t: 30, b: 30 }, legend: { orientation: "h", y: 1.5 } }), CFG);
+  const fi = APP.factors.map((f, j) => j).sort((a, b) => Math.abs(r.factor.factor_pct[b]) - Math.abs(r.factor.factor_pct[a])).slice(0, 8).reverse();
+  const fname = f => (APP.instrument_names[f] ? APP.instrument_names[f] + (APP.kinds[f] === "Sector" ? " vs S&P" : APP.kinds[f] === "Country" ? " vs world" : "") :
+    { MARKET: "World market", SIZE: "Small minus large", VALUE: "Value minus growth", MOMENTUM: "Momentum", QUALITY: "Quality", LOW_VOL: "Low volatility" }[f] || f);
+  Plotly.react("factors", [{ type: "bar", orientation: "h", y: fi.map(j => fname(APP.factors[j])), x: fi.map(j => r.factor.factor_pct[j] * 100),
+    text: fi.map(j => `exposure ${r.factor.exposure[j].toFixed(2)}`), textposition: "none",
+    marker: { color: fi.map(j => KIND_C[APP.kinds[APP.factors[j]]]) }, hovertemplate: "%{y}: %{x:.1f}% of variance (%{text})<extra></extra>" }],
+    lay({ xaxis: { ticksuffix: "%", gridcolor: C.grid }, margin: { l: 170, r: 10, t: 5, b: 30 } }), CFG);
+
+  const total = Object.values(values).reduce((a, b) => a + b, 0);
+  document.getElementById("hedges").innerHTML = "<tr><th>Hedge</th><th>Short notional</th><th>Volatility</th><th>Cut</th></tr>" +
+    `<tr><td>None</td><td></td><td>${pct(r.hedges.base_vol_annual)}</td><td></td></tr>` +
+    r.hedges.steps.map(s => `<tr><td>${s.instruments.map(i => `${esc(i)} <span class="note">${esc(APP.instrument_names[i])}</span>`).join("<br>")}</td>
+      <td>${s.weights.map(x => usd(-x * total)).join("<br>")}</td><td>${pct(s.vol_annual)}</td><td class="pos">${spct(-s.reduction)}</td></tr>`).join("");
+  document.getElementById("trims").innerHTML = "<tr><th>Sell 25% of</th><th>Weight</th><th>Risk share</th><th>Volatility after</th></tr>" +
+    r.trims.map(x => `<tr><td>${esc(tk(x.ticker))}</td><td>${pct(x.weight)}</td><td>${pct(x.risk_share)}</td><td>${pct(x.vol_after_trim)}</td></tr>`).join("");
+  document.getElementById("ercnote").textContent = `Equal risk contribution weights for the same positions bring volatility from ${pct(d.vol_annual)} to ${pct(r.erc.vol_annual)}; biggest changes: ` +
+    r.holdings.map((s, i) => [s, r.erc.weights[i] - r.weights[i]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3).map(([s, x]) => `${tk(s)} ${spct(x)}`).join(", ") + ".";
+  document.getElementById("stress").innerHTML = "<tr><th>Scenario</th><th>Portfolio</th><th>World (ACWI)</th></tr>" +
+    Object.entries(r.stress_history).map(([k, v]) => `<tr><td>${esc(k)} <span class="note">${v.weeks} weeks${v.proxied.length ? ", proxied: " + v.proxied.map(tk).join(", ") : ""}</span></td><td class="${v.portfolio < 0 ? "neg" : "pos"}">${spct(v.portfolio)}</td><td>${spct(v.acwi)}</td></tr>`).join("") +
+    Object.entries(r.stress_factor).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="${v < 0 ? "neg" : "pos"}">${spct(v)}</td><td></td></tr>`).join("");
+  const p = r.puts;
+  document.getElementById("puts").innerHTML = `<p style="margin:0 0 8px">Buying 3-month S&amp;P 500 puts struck 10% below spot on ${r.beta_spy.toFixed(2)}x the portfolio value
+    costs <b>${pct(p.cost, 2)}</b> of the portfolio (${pct(p.annual_cost)} a year if rolled), priced with Black-Scholes at VIX ${(APP.vix * 100).toFixed(1)} and a ${pct(APP.rate, 2)} rate.</p>
+    <table><tr><th>S&amp;P 500 at expiry</th><th>Unhedged</th><th>With puts</th></tr>${p.scenarios.map(s => `<tr><td>${spct(s.index_move, 0)}</td><td class="neg">${spct(s.unhedged)}</td><td>${spct(s.hedged)}</td></tr>`).join("")}</table>
+    <p class="note">Beta-only portfolio move, no stock-specific risk; VIX understates the implied volatility of out-of-the-money puts (skew), so real costs are higher.</p>`;
+
+  const top = r.trims[0], h1 = r.hedges.steps[0], worstF = Object.entries(r.stress_factor).sort((a, b) => a[1] - b[1])[0];
+  const kindTop = Object.entries(r.factor.by_kind).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById("recs").innerHTML = [
+    `<b>Concentration.</b> ${esc(tk(top.ticker))} is ${pct(top.weight)} of the value but ${pct(top.risk_share)} of the risk. Selling a quarter of it takes volatility from ${pct(d.vol_annual)} to ${pct(top.vol_after_trim)}.`,
+    `<b>Main driver.</b> ${pct(kindTop[1])} of the variance is ${kindTop[0].toLowerCase()} risk; stock-specific risk is ${pct(r.factor.by_kind.Specific)}.`,
+    `<b>Biggest single hedge.</b> Shorting ${usd(-h1.weights[0] * total)} of ${esc(h1.instruments[0])} (${esc(APP.instrument_names[h1.instruments[0]])}) cuts volatility by ${pct(h1.reduction)} to ${pct(h1.vol_annual)}.`,
+    `<b>Worst factor scenario.</b> ${esc(worstF[0])}: ${spct(worstF[1])}.`,
+    `<b>Tail insurance.</b> Index puts cap a crash at about ${spct(p.scenarios[p.scenarios.length - 1].hedged)} for ${pct(p.annual_cost)} a year.`
+  ].map(x => `<div class="rec">${x}</div>`).join("");
+}
+
+document.getElementById("method").onchange = run;
+document.getElementById("addbtn").onclick = () => { const s = document.getElementById("add").value; if (s) setValue(s, 5000); };
+document.getElementById("reset").onclick = () => { values = Object.assign({}, APP.portfolio); renderHoldings(); run(); };
+document.getElementById("clear").onclick = () => { values = {}; renderHoldings(); run(); };
+document.getElementById("sub").textContent = `Risk decomposition, factor model and hedges for any mix of my 85 companies; data as of ${APP.asof}`;
+renderHoldings(); run();
+</script>
+</body>
+</html>
